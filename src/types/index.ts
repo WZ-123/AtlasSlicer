@@ -41,6 +41,7 @@ export interface BackgroundSettings {
   mode: 'auto' | 'manual'
   color: string
   tolerance: number
+  edgeCleanup: boolean
 }
 
 export interface ExportSettings {
@@ -65,6 +66,7 @@ export interface ExportParams {
     enabled: boolean
     color: string
     tolerance: number
+    edgeCleanup: boolean
   }
 }
 

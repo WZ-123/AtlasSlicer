@@ -59,6 +59,7 @@ export const useSlicerStore = create<SlicerState>((set) => ({
     mode: 'auto',
     color: '#00ff00',
     tolerance: 30,
+    edgeCleanup: true,
   },
   exportSettings: {
     format: 'png',

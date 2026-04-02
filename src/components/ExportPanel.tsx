@@ -56,6 +56,7 @@ export function ExportPanel() {
           enabled: bgSettings.enabled,
           color: bgSettings.mode === 'auto' ? 'auto' : bgSettings.color,
           tolerance: bgSettings.tolerance,
+          edgeCleanup: bgSettings.edgeCleanup,
         },
       }
 
@@ -63,7 +64,9 @@ export function ExportPanel() {
       if (result.success) {
         alert(`导出成功！共 ${result.count} 个文件`)
       } else {
-        alert(`导出完成，${result.count} 个成功，${result.errors.length} 个失败`)
+        alert(
+          `导出完成，${result.count} 个成功，${result.errors.length} 个失败\n\n失败详情：\n${result.errors.join('\n')}`
+        )
       }
     } catch (err) {
       alert(`导出失败: ${err instanceof Error ? err.message : String(err)}`)
