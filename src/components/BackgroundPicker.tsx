@@ -68,10 +68,25 @@ export function BackgroundPicker() {
             </Slider.Track>
           </Slider>
 
+          <div className="flex items-center justify-between gap-3 rounded-lg border border-border px-3 py-2">
+            <div className="space-y-1">
+              <div className="text-sm">边缘去白边</div>
+              <p className="text-xs text-muted">
+                清理透明边缘残留的背景色，减少白边或色边。
+              </p>
+            </div>
+            <Switch
+              isSelected={bgSettings.edgeCleanup}
+              onChange={(v) => setBgSettings({ edgeCleanup: v })}
+            >
+              <Switch.Control><Switch.Thumb /></Switch.Control>
+            </Switch>
+          </div>
+
           <p className="text-xs text-muted">
             {bgSettings.mode === 'auto'
-              ? '导出时自动采样四角像素推断背景色，将其替换为透明。'
-              : '导出时将选定颜色及其容差范围内的像素替换为透明。'}
+              ? '导出时自动采样边缘像素推断背景色，只移除与边缘连通的背景区域。'
+              : '导出时按选定颜色移除与边缘连通的背景区域，尽量保留主体内部同色块。'}
           </p>
         </>
       )}
