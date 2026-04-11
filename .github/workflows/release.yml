@@ -38,7 +38,7 @@ jobs:
         with:
           name: artifacts-${{ runner.os }}
           path: |
-            dist/**
+            release/**
           if-no-files-found: error
 
   release:
