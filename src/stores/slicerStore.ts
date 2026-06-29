@@ -45,6 +45,8 @@ export const useSlicerStore = create<SlicerState>((set) => ({
   mode: 'grid',
   gridSettings: {
     mode: 'rowcol',
+    labelPreset: 'index',
+    actionName: 'action',
     rows: 4,
     cols: 4,
     cellWidth: 64,
@@ -63,6 +65,7 @@ export const useSlicerStore = create<SlicerState>((set) => ({
   },
   exportSettings: {
     format: 'png',
+    nameMode: 'sequence',
     quality: 100,
     prefix: 'sprite',
     startIndex: 0,

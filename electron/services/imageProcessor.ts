@@ -4,6 +4,7 @@ import sharp from 'sharp'
 
 interface ExportRegion {
   id: string
+  label?: string
   x: number
   y: number
   width: number
@@ -14,6 +15,7 @@ interface ExportParams {
   imagePath: string
   regions: ExportRegion[]
   format: 'png' | 'jpeg' | 'webp' | 'bmp'
+  nameMode: 'sequence' | 'label'
   quality: number
   prefix: string
   startIndex: number
@@ -284,6 +286,7 @@ export function setupImageProcessor() {
         imagePath,
         regions,
         format,
+        nameMode,
         quality,
         prefix,
         startIndex,
@@ -308,7 +311,11 @@ export function setupImageProcessor() {
         const region = regions[i]
         const idx = startIndex + i
         const paddedIdx = String(idx).padStart(zeroPadding, '0')
-        const fileName = `${prefix}_${paddedIdx}.${format === 'jpeg' ? 'jpg' : format}`
+        const baseName =
+          nameMode === 'label' && region.label
+            ? [prefix, sanitizeFileName(region.label)].filter(Boolean).join('_')
+            : `${prefix}_${paddedIdx}`
+        const fileName = `${baseName}.${format === 'jpeg' ? 'jpg' : format}`
         const outputPath = path.join(outputDir, fileName)
 
         try {
@@ -358,4 +365,13 @@ export function setupImageProcessor() {
       return { success: errors.length === 0, count: exported, errors }
     }
   )
+}
+
+function sanitizeFileName(name: string) {
+  return name
+    .trim()
+    .replace(/[<>:"/\\|?*\x00-\x1F]/g, '_')
+    .replace(/\s+/g, '_')
+    .replace(/_+/g, '_')
+    .replace(/^_+|_+$/g, '')
 }

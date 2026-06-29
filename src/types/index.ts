@@ -24,8 +24,19 @@ export type SliceMode = 'grid' | 'auto' | 'manual'
 
 export type ExportFormat = 'png' | 'jpeg' | 'webp'
 
+export type GridLabelPreset =
+  | 'index'
+  | 'rpg_walk_4dir_4frame'
+  | 'rpg_run_4dir_4frame'
+  | 'rpg_action_4dir_4frame'
+  | 'rpg_action_1dir_4frame'
+
+export type ExportNameMode = 'sequence' | 'label'
+
 export interface GridSettings {
   mode: 'rowcol' | 'cellsize'
+  labelPreset: GridLabelPreset
+  actionName: string
   rows: number
   cols: number
   cellWidth: number
@@ -46,6 +57,7 @@ export interface BackgroundSettings {
 
 export interface ExportSettings {
   format: ExportFormat
+  nameMode: ExportNameMode
   quality: number
   prefix: string
   startIndex: number
@@ -57,6 +69,7 @@ export interface ExportParams {
   imagePath: string
   regions: BoundingBox[]
   format: ExportFormat
+  nameMode: ExportNameMode
   quality: number
   prefix: string
   startIndex: number

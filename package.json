@@ -8,6 +8,9 @@
     "build": "vite build",
     "dist": "vite build && electron-builder --publish never",
     "dist:mac": "vite build && electron-builder --mac dmg --publish never",
+    "dist:mac:portable": "vite build && electron-builder --mac zip --publish never",
+    "dist:win:portable": "vite build && electron-builder --win portable --publish never",
+    "dist:linux:portable": "vite build && electron-builder --linux AppImage --publish never",
     "preview": "vite preview"
   },
   "license": "MIT",

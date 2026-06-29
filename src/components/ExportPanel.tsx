@@ -43,10 +43,11 @@ export function ExportPanel() {
     try {
       const params: ExportParams = {
         imagePath: image.path,
-        regions: selectedSprites.map(({ id, x, y, width, height }) => ({
-          id, x, y, width, height,
+        regions: selectedSprites.map(({ id, x, y, width, height, label }) => ({
+          id, x, y, width, height, label,
         })),
         format: exportSettings.format,
+        nameMode: exportSettings.nameMode,
         quality: exportSettings.quality,
         prefix: exportSettings.prefix,
         startIndex: exportSettings.startIndex,
@@ -105,6 +106,32 @@ export function ExportPanel() {
           </Select.Popover>
         </Select>
 
+        <Select
+          selectedKey={exportSettings.nameMode}
+          onSelectionChange={(key) => {
+            if (key) setExportSettings({ nameMode: key as 'sequence' | 'label' })
+          }}
+        >
+          <Label>命名</Label>
+          <Select.Trigger>
+            <Select.Value />
+            <Select.Indicator />
+          </Select.Trigger>
+          <Select.Popover>
+            <ListBox>
+              <ListBox.Item key="sequence" id="sequence" textValue="序号">
+                序号
+              </ListBox.Item>
+              <ListBox.Item key="label" id="label" textValue="切片标签">
+                切片标签
+              </ListBox.Item>
+            </ListBox>
+          </Select.Popover>
+        </Select>
+      </div>
+
+      <div className="grid grid-cols-2 gap-2">
+
         <TextField
           value={String(exportSettings.zeroPadding)}
           onChange={(v) => {
@@ -115,9 +142,6 @@ export function ExportPanel() {
           <Label>补零位数</Label>
           <Input type="number" min={1} max={6} />
         </TextField>
-      </div>
-
-      <div className="grid grid-cols-2 gap-2">
         <TextField
           value={exportSettings.prefix}
           onChange={(v) => setExportSettings({ prefix: v })}

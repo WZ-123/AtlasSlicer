@@ -2,6 +2,39 @@ import { useRef, useEffect, useCallback, useState } from 'react'
 import { useSlicerStore } from '../stores/slicerStore'
 import type { SpriteRegion } from '../types'
 
+const RPG_4DIR_ROW_LABELS = ['down', 'left', 'right', 'up']
+
+function normalizeActionName(actionName: string) {
+  return actionName
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]+/g, '_')
+    .replace(/_+/g, '_')
+    .replace(/^_+|_+$/g, '') || 'action'
+}
+
+function getGridLabel(
+  labelPreset: string,
+  actionName: string,
+  row: number,
+  col: number,
+  index: number
+) {
+  if (labelPreset === 'rpg_walk_4dir_4frame' || labelPreset === 'rpg_run_4dir_4frame') {
+    const action = labelPreset === 'rpg_walk_4dir_4frame' ? 'walk' : 'run'
+    const direction = RPG_4DIR_ROW_LABELS[row] ?? `row${row + 1}`
+    return `${action}_${direction}_${String(col + 1).padStart(2, '0')}`
+  }
+  if (labelPreset === 'rpg_action_4dir_4frame') {
+    const direction = RPG_4DIR_ROW_LABELS[row] ?? `row${row + 1}`
+    return `${normalizeActionName(actionName)}_${direction}_${String(col + 1).padStart(2, '0')}`
+  }
+  if (labelPreset === 'rpg_action_1dir_4frame') {
+    return `${normalizeActionName(actionName)}_${String(col + 1).padStart(2, '0')}`
+  }
+  return `${index}`
+}
+
 export function AtlasCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
@@ -213,7 +246,7 @@ export function AtlasCanvas() {
           width: Math.round(cellW),
           height: Math.round(cellH),
           selected: true,
-          label: `${idx}`,
+          label: getGridLabel(gs.labelPreset, gs.actionName, r, c, idx),
         })
         idx++
       }
